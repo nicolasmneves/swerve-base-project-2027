@@ -1,0 +1,11 @@
+# Finais de linha: o gradlew precisa de LF para rodar no Linux/SystemCore.
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+
+# Ao juntar branches de mecanismos, estes arquivos só GANHAM linhas (um campo no Robot, uns
+# botões no MainTeleop). "union" faz o Git manter as linhas dos DOIS lados sem marcar conflito.
+# Depois do merge, compile: se algo ficou duplicado, o compilador avisa.
+src/main/java/frc/robot/Robot.java merge=union
+src/main/java/frc/robot/opmodes/teleop/MainTeleop.java merge=union
