@@ -1,6 +1,9 @@
 package frc.robot.opmodes.teleop;
 
 import static frc.robot.constants.Constants.OperatorConstants.*;
+import static frc.robot.constants.ArmConstants.INTAKE_ANGLE;
+import static frc.robot.constants.ArmConstants.SCORE_ANGLE;
+import static frc.robot.constants.ArmConstants.STOWED_ANGLE;
 
 import frc.robot.Robot;
 import frc.robot.util.AllianceUtil;
@@ -11,6 +14,8 @@ import yams.commands3.swerve.SwerveInputStream;
 /**
  * Teleop padrão (o antigo configureBindings do RobotContainer). Analógico esquerdo anda; analógico
  * direito gira (ou aponta, se HEADING_MODE). LB = trava em X. Menu (antigo Start) = zera o gyro.
+ *
+ * <p>Braço: direcional cima = guardado, baixo = coleta, direita = pontuar.
  */
 @Teleop(name = "Main Teleop")
 public class MainTeleop implements OpMode {
@@ -55,5 +60,10 @@ public class MainTeleop implements OpMode {
     controller.menu().onTrue(drivebase.zeroGyro());
 
     // ---- Subsystems: ligue os botões deles aqui ----
+
+    // Braço: direcional cima = guardado, baixo = coleta, direita = pontuar
+    controller.dpadUp().onTrue(robot.arm.holdAngle(STOWED_ANGLE));
+    controller.dpadDown().onTrue(robot.arm.holdAngle(INTAKE_ANGLE));
+    controller.dpadRight().onTrue(robot.arm.holdAngle(SCORE_ANGLE));
   }
 }
