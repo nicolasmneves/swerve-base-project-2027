@@ -1,6 +1,9 @@
 package frc.robot.opmodes.teleop;
 
 import static frc.robot.constants.Constants.OperatorConstants.*;
+import static frc.robot.constants.ElevatorConstants.HIGH_HEIGHT;
+import static frc.robot.constants.ElevatorConstants.LOW_HEIGHT;
+import static frc.robot.constants.ElevatorConstants.MID_HEIGHT;
 
 import frc.robot.Robot;
 import frc.robot.util.AllianceUtil;
@@ -11,6 +14,8 @@ import yams.commands3.swerve.SwerveInputStream;
 /**
  * Teleop padrão (o antigo configureBindings do RobotContainer). Analógico esquerdo anda; analógico
  * direito gira (ou aponta, se HEADING_MODE). LB = trava em X. Menu (antigo Start) = zera o gyro.
+ *
+ * <p>Elevador: Y = alto, B = meio, A = baixo.
  */
 @Teleop(name = "Main Teleop")
 public class MainTeleop implements OpMode {
@@ -55,5 +60,10 @@ public class MainTeleop implements OpMode {
     controller.menu().onTrue(drivebase.zeroGyro());
 
     // ---- Subsystems: ligue os botões deles aqui ----
+
+    // Elevador: Y = alto, B = meio, A = baixo (fica lá até apertar outro)
+    controller.y().onTrue(robot.elevator.holdHeight(HIGH_HEIGHT));
+    controller.b().onTrue(robot.elevator.holdHeight(MID_HEIGHT));
+    controller.a().onTrue(robot.elevator.holdHeight(LOW_HEIGHT));
   }
 }
