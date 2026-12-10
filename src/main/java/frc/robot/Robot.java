@@ -4,7 +4,7 @@ import static org.wpilib.units.Units.Seconds;
 
 import frc.robot.constants.Constants.DrivebaseConstants;
 import frc.robot.constants.Constants.OperatorConstants;
-import frc.robot.subsystems.IntakeSubsystem;
+import frc.robot.subsystems.ShooterSubsystem;
 import frc.robot.subsystems.SwerveSubsystem;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandXboxController;
@@ -20,7 +20,7 @@ import org.wpilib.system.Notifier;
  */
 public class Robot extends OpModeRobot {
   public final SwerveSubsystem drivebase = new SwerveSubsystem();
-  public final IntakeSubsystem intake = new IntakeSubsystem();
+  public final ShooterSubsystem shooter = new ShooterSubsystem();
 
   public final CommandXboxController driverController =
       new CommandXboxController(OperatorConstants.DRIVER_CONTROLLER_PORT);
@@ -37,7 +37,7 @@ public class Robot extends OpModeRobot {
   public void robotPeriodic() {
     // Mechanism NÃO tem periodic() automático: atualize sensores/telemetria ANTES do scheduler.
     drivebase.periodic();
-    intake.periodic();
+    shooter.periodic();
     Scheduler.getDefault().run();
   }
 
@@ -51,6 +51,6 @@ public class Robot extends OpModeRobot {
 
   private void updateSimulation() {
     // Subsystems novos: chame o simulationPeriodic() deles aqui.
-    intake.simulationPeriodic();
+    shooter.simulationPeriodic();
   }
 }

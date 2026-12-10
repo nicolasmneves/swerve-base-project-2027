@@ -1,19 +1,25 @@
-# frc-codigo-padrao — branch `intake`
+# frc-codigo-padrao — branch `shooter`
 
-Código padrão para **SystemCore** (WPILib 2027, Commands v3). Base + **intake de rolete com sensor de peça**.
+Código padrão para **SystemCore** (WPILib 2027, Commands v3). Base + **shooter de volante (flywheel)**.
 
-## Intake (`subsystems/IntakeSubsystem.java`, `constants/IntakeConstants.java`)
+## Shooter (`subsystems/ShooterSubsystem.java`, `constants/ShooterConstants.java`)
 
-Rolete em **tensão** (malha aberta) + sensor digital (beam break). Padrão: 1 NEO 550 (SPARK MAX, ID 12), 3:1, sensor na porta 0.
+YAMS `FlyWheel` com controle de **velocidade**: `SimpleMotorFeedforward` (kV) + PID. Padrão: 2 NEOs (SPARK MAX, ID 13), 1:1, rodas de 4".
 
-- `collect()`: gira para dentro até o sensor ver a peça e **termina**.
-- `feed()`: empurra a peça para frente (para o shooter) até o sensor parar de vê-la, +0,2 s, e **termina**.
-- `eject()`: gira para fora enquanto segurar.
-- `hasPiece()` e o Trigger `hasPiece` (o controle vibra quando a peça entra, com `ControllerUtil.rumble`).
-- `SENSOR_VALUE_WITH_PIECE`: troque se o seu sensor for ao contrário.
-- Comando padrão: rolete parado.
-- **Botões:** RB = coletar (soltar cancela), LT = ejetar.
-- **Simulação:** não existe peça; o sensor "vê" uma peça depois de 0,6 s girando para dentro e "perde" depois de 0,3 s girando com peça.
+⚠️ Unidades: kV em volts por **rotação por segundo** do volante (`12 / (5676/60)` para NEO 1:1).
+
+- `spin(rpm)`: gira e **fica** girando.
+- `spinUp(rpm)`: acelera e **termina** quando chega (use antes de alimentar a peça).
+- `atSpeed(rpm)`, `getRpm()`.
+- Comando padrão: desligado, sem frear (o volante para sozinho).
+- **Botões:** RT = `SHOT_RPM` (3500), X = `CLOSE_SHOT_RPM` (2000), enquanto segurar.
+
+**Com a branch intake junto**, o tiro completo fica:
+
+```java
+coroutine.await(robot.shooter.spinUp(SHOT_RPM));
+coroutine.awaitAny(robot.shooter.spin(SHOT_RPM), robot.intake.feed());
+```
 
 ## O que tem em TODAS as branches (base)
 

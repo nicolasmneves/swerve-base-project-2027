@@ -1,10 +1,11 @@
 package frc.robot.opmodes.teleop;
 
 import static frc.robot.constants.Constants.OperatorConstants.*;
+import static frc.robot.constants.ShooterConstants.CLOSE_SHOT_RPM;
+import static frc.robot.constants.ShooterConstants.SHOT_RPM;
 
 import frc.robot.Robot;
 import frc.robot.util.AllianceUtil;
-import frc.robot.util.ControllerUtil;
 import org.wpilib.opmode.OpMode;
 import org.wpilib.opmode.Teleop;
 import yams.commands3.swerve.SwerveInputStream;
@@ -13,7 +14,7 @@ import yams.commands3.swerve.SwerveInputStream;
  * Teleop padrão (o antigo configureBindings do RobotContainer). Analógico esquerdo anda; analógico
  * direito gira (ou aponta, se HEADING_MODE). LB = trava em X. Menu (antigo Start) = zera o gyro.
  *
- * <p>Intake: RB = coletar, LT = ejetar. O controle vibra quando pega a peça.
+ * <p>Shooter: RT = velocidade de tiro, X = tiro de perto (enquanto segurar).
  */
 @Teleop(name = "Main Teleop")
 public class MainTeleop implements OpMode {
@@ -59,10 +60,8 @@ public class MainTeleop implements OpMode {
 
     // ---- Subsystems: ligue os botões deles aqui ----
 
-    // Intake: RB = coleta até ver a peça (soltar o botão cancela), LT = ejeta enquanto segurar.
-    // Quando a peça entra, o controle vibra meio segundo para o piloto saber.
-    controller.rightBumper().whileTrue(robot.intake.collect());
-    controller.leftTrigger().whileTrue(robot.intake.eject());
-    robot.intake.hasPiece.onTrue(ControllerUtil.rumble(hid, 0.5));
+    // Shooter: RT = gira na velocidade de tiro, X = tiro de perto (enquanto segurar)
+    controller.rightTrigger().whileTrue(robot.shooter.spin(SHOT_RPM));
+    controller.x().whileTrue(robot.shooter.spin(CLOSE_SHOT_RPM));
   }
 }
