@@ -1,18 +1,19 @@
-# frc-codigo-padrao — branch `arm`
+# frc-codigo-padrao — branch `intake`
 
-Código padrão para **SystemCore** (WPILib 2027, Commands v3). Base + **braço (pivot)**.
+Código padrão para **SystemCore** (WPILib 2027, Commands v3). Base + **intake de rolete com sensor de peça**.
 
-## Braço (`subsystems/ArmSubsystem.java`, `constants/ArmConstants.java`)
+## Intake (`subsystems/IntakeSubsystem.java`, `constants/IntakeConstants.java`)
 
-YAMS `Arm`: PID + perfil trapezoidal + `ArmFeedforward` (kG·cos θ) + soft limits + física simulada. Padrão: 1 NEO (SPARK MAX, ID 11), 100:1, 0,5 m, 3 kg, de -30° a 110° (0° = horizontal).
+Rolete em **tensão** (malha aberta) + sensor digital (beam break). Padrão: 1 NEO 550 (SPARK MAX, ID 12), 3:1, sensor na porta 0.
 
-⚠️ Unidades: o feedforward usa **radianos**, o PID do YAMS usa **rotações** (por isso `KP = 8 * 2π`).
-
-- `holdAngle(angulo)`: vai e **fica**. `goToAngle(angulo)`: vai e **termina**.
-- `atAngle(angulo)`, `getAngle()`.
-- Comando padrão: volta para `STOWED_ANGLE` (90°).
-- **Botões:** direcional cima = `STOWED_ANGLE`, baixo = `INTAKE_ANGLE`, direita = `SCORE_ANGLE`.
-- **SysId:** opmode "Arm SysId" + `util/YamsSysId.java`.
+- `collect()`: gira para dentro até o sensor ver a peça e **termina**.
+- `feed()`: empurra a peça para frente (para o shooter) até o sensor parar de vê-la, +0,2 s, e **termina**.
+- `eject()`: gira para fora enquanto segurar.
+- `hasPiece()` e o Trigger `hasPiece` (o controle vibra quando a peça entra, com `ControllerUtil.rumble`).
+- `SENSOR_VALUE_WITH_PIECE`: troque se o seu sensor for ao contrário.
+- Comando padrão: rolete parado.
+- **Botões:** RB = coletar (soltar cancela), LT = ejetar.
+- **Simulação:** não existe peça; o sensor "vê" uma peça depois de 0,6 s girando para dentro e "perde" depois de 0,3 s girando com peça.
 
 ## O que tem em TODAS as branches (base)
 
